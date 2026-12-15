@@ -1,0 +1,227 @@
+/* =========================================================
+   SIS-CONCRET-REC (React) - Hoja de estilos global
+   Autor: Jesús Alberto Rojas Rangel - Ficha 3336075
+   ========================================================= */
+
+/* ---------- 1. Variables de diseño ---------- */
+:root {
+  --verde: #1b5e20;
+  --verde-medio: #2e7d32;
+  --verde-claro: #e8f5e9;
+  --gris-oscuro: #263238;
+  --gris: #546e7a;
+  --gris-claro: #eceff1;
+  --blanco: #ffffff;
+  --rojo: #c62828;
+  --rojo-claro: #ffebee;
+  --ambar: #ef6c00;
+  --ambar-claro: #fff3e0;
+  --radio: 8px;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --fuente: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--gris-oscuro);
+  background: var(--gris-claro);
+  line-height: 1.5;
+}
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.25; }
+a { color: var(--verde-medio); }
+.oculto { display: none !important; }
+
+/* ---------- 3. Pantalla de inicio de sesión ---------- */
+.login {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login__marca {
+  background: linear-gradient(150deg, var(--verde), var(--verde-medio));
+  color: var(--blanco);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.login__marca h1 { font-size: 2.4rem; }
+.login__marca p { max-width: 420px; opacity: 0.9; }
+.login__formulario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+.tarjeta {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 24px;
+}
+.login .tarjeta { width: 100%; max-width: 380px; }
+
+/* ---------- 4. Formularios ---------- */
+.campo { display: flex; flex-direction: column; margin-bottom: 14px; }
+.campo label { font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.campo input, .campo select {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #b0bec5;
+  border-radius: 6px;
+  background: var(--blanco);
+}
+.campo input:focus, .campo select:focus {
+  outline: 3px solid rgba(46, 125, 50, 0.25);
+  border-color: var(--verde-medio);
+}
+.campo .ayuda { font-size: 0.8rem; color: var(--gris); margin-top: 3px; }
+.campo.error input, .campo.error select { border-color: var(--rojo); }
+.campo .mensaje-error { color: var(--rojo); font-size: 0.8rem; min-height: 1em; }
+.rejilla-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; margin-bottom: 6px; }
+
+/* ---------- 5. Botones ---------- */
+.boton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: var(--verde-medio);
+  color: var(--blanco);
+  text-decoration: none;
+}
+.boton:hover { background: var(--verde); }
+.boton--secundario { background: var(--blanco); color: var(--verde-medio); border: 1px solid var(--verde-medio); }
+.boton--secundario:hover { background: var(--verde-claro); }
+.boton--bloque { width: 100%; }
+.boton--peq { padding: 6px 12px; font-size: 0.85rem; }
+
+/* ---------- 6. Estructura de la aplicación ---------- */
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.menu {
+  background: var(--gris-oscuro);
+  color: var(--blanco);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.menu__logo { padding: 0 20px 20px; font-weight: 700; font-size: 1.15rem; }
+.menu__logo span { color: #81c784; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: none;
+  border: 0;
+  border-left: 4px solid transparent;
+  cursor: pointer;
+}
+.menu button {
+  display: block;
+  padding: 12px 20px;
+  color: #cfd8dc;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+}
+.menu button:hover, .menu button.activo {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--blanco);
+  border-left-color: #81c784;
+}
+.contenido { padding: 24px 32px; }
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.usuario { font-size: 0.9rem; color: var(--gris); }
+.boton-menu { display: none; }
+
+/* ---------- 7. Tarjetas de indicadores ---------- */
+.indicadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.indicador { border-top: 4px solid var(--verde-medio); }
+.indicador__valor { font-size: 2rem; font-weight: 700; color: var(--verde); }
+.indicador__texto { color: var(--gris); font-size: 0.9rem; }
+.indicador--alerta { border-top-color: var(--ambar); }
+.indicador--alerta .indicador__valor { color: var(--ambar); }
+
+/* ---------- 8. Tablas ---------- */
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th { background: var(--verde); color: var(--blanco); text-align: left; padding: 10px; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--gris-claro); }
+tbody tr:hover { background: var(--verde-claro); }
+.filtros { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.filtros input, .filtros select { font: inherit; padding: 8px 10px; border: 1px solid #b0bec5; border-radius: 6px; }
+
+/* ---------- 9. Etiquetas de estado ---------- */
+.estado { padding: 3px 10px; border-radius: 12px; font-size: 0.8rem; font-weight: 600; }
+.estado--Pendiente { background: var(--ambar-claro); color: var(--ambar); }
+.estado--Aprobado { background: var(--verde-claro); color: var(--verde); }
+.estado--Rechazado { background: var(--rojo-claro); color: var(--rojo); }
+
+/* ---------- 10. Barras de resistencia (gráfico simple) ---------- */
+.grafico { margin-top: 24px; display: flex; align-items: flex-end; gap: 18px; height: 200px; padding: 10px 0 0; position: relative; }
+.grafico__columna { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.grafico__barra { width: 70%; background: var(--verde-medio); border-radius: 4px 4px 0 0; position: relative; }
+.grafico__barra span { position: absolute; top: -20px; width: 100%; text-align: center; font-size: 0.8rem; font-weight: 600; }
+.grafico__etiquetas { display: flex; gap: 18px; font-size: 0.8rem; color: var(--gris); }
+.grafico__etiquetas span { flex: 1; text-align: center; }
+.grafico__barra--baja { background: var(--rojo); }
+.grafico__vacio { font-size: 0.75rem; color: var(--gris); }
+.grafico__meta { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--rojo); }
+.grafico__meta span { position: absolute; left: 0; top: -18px; color: var(--rojo); background: var(--blanco); padding: 0 4px; }
+
+/* ---------- 11. Mensajes y ventana modal ---------- */
+.alerta { padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; }
+.alerta--exito { background: var(--verde-claro); color: var(--verde); }
+.alerta--error { background: var(--rojo-claro); color: var(--rojo); }
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
+.modal .tarjeta { width: 100%; max-width: 460px; }
+.resultado { font-size: 1.6rem; font-weight: 700; text-align: center; margin: 8px 0; }
+
+.pie { text-align: center; font-size: 0.8rem; color: var(--gris); padding: 16px; }
+.dos-columnas { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 24px; }
+.lista-simple { list-style: none; padding: 0; margin: 0; }
+.lista-simple li { padding: 8px 0; border-bottom: 1px solid var(--gris-claro); font-size: 0.9rem; }
+
+
+/* ---------- 13. Complementos de la versión React ---------- */
+.contenido > section.tarjeta + section.tarjeta { margin-top: 20px; }
+.ayuda { font-size: 0.85rem; color: var(--gris); margin-top: -6px; }
+.alerta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.alerta__cerrar { background: none; border: 0; font-size: 1.2rem; cursor: pointer; color: inherit; }
+.boton:disabled { opacity: 0.6; cursor: wait; }
+.boton--peligro { background: var(--rojo); }
+.boton--peligro:hover { background: #8e0000; }
+.indicador--peligro { border-top-color: var(--rojo); }
+.indicador--peligro .indicador__valor { color: var(--rojo); }
+.estado--Ensayada { background: #e3f2fd; color: #1565c0; }
+
+/* ---------- 12. Diseño adaptable ---------- */
+@media (max-width: 900px) {
+  .login { grid-template-columns: 1fr; }
+  .login__marca { padding: 32px 20px; }
+  .app { grid-template-columns: 1fr; }
+  .menu { position: fixed; left: -260px; width: 240px; z-index: 10; transition: left 0.2s; }
+  .menu.menu--abierto { left: 0; }
+  .boton-menu { display: inline-block; }
+  .indicadores { grid-template-columns: repeat(2, 1fr); }
+  .dos-columnas, .rejilla-form { grid-template-columns: 1fr; }
+  .contenido { padding: 16px; }
+}
